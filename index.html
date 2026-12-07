@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nghe Reels">
+  <meta name="theme-color" content="#0f172a">
+  <title>Nghe Reels</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Nghe Reels</h1>
+    <label class="btn add" for="file-input">+ Thêm reels</label>
+    <input id="file-input" type="file" accept="video/*,audio/*" multiple hidden>
+  </header>
+
+  <p id="install-hint" class="hint" hidden>
+    Để dùng không cần mạng: bấm nút Chia sẻ của Safari → <b>Thêm vào Màn hình chính</b>, rồi mở app từ biểu tượng đó.
+  </p>
+
+  <main>
+    <section class="now" aria-label="Đang phát">
+      <p id="now-title" class="now-title">Chưa chọn reel</p>
+      <p id="now-meta" class="now-meta">&nbsp;</p>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Vị trí phát">
+      <div class="times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+      <div class="controls">
+        <button id="btn-prev" class="ctl" aria-label="Reel trước">⏮</button>
+        <button id="btn-back" class="ctl" aria-label="Lùi 5 giây">↺5</button>
+        <button id="btn-play" class="ctl play" aria-label="Phát">▶</button>
+        <button id="btn-next" class="ctl" aria-label="Reel tiếp">⏭</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="settings" aria-label="Cài đặt phát">
+      <label>Chế độ phát
+        <select id="set-mode">
+          <option value="all">Lần lượt tất cả</option>
+          <option value="one">Lặp 1 reel</option>
+          <option value="loopAll">Lặp cả danh sách</option>
+        </select>
+      </label>
+      <label>Tốc độ
+        <select id="set-speed">
+          <option value="0.5">0,5x</option>
+          <option value="0.6">0,6x</option>
+          <option value="0.75">0,75x</option>
+          <option value="0.85">0,85x</option>
+          <option value="1">1x</option>
+        </select>
+      </label>
+      <label>Mỗi reel phát
+        <select id="set-repeats">
+          <option value="1">1 lần</option>
+          <option value="2">2 lần</option>
+          <option value="3">3 lần</option>
+          <option value="4">4 lần</option>
+          <option value="5">5 lần</option>
+        </select>
+      </label>
+      <label>Nghỉ giữa các lần
+        <select id="set-gap">
+          <option value="0">Không nghỉ</option>
+          <option value="2">2 giây</option>
+          <option value="3">3 giây</option>
+          <option value="5">5 giây</option>
+          <option value="8">8 giây</option>
+        </select>
+      </label>
+      <label>Hẹn giờ tắt
+        <select id="set-sleep">
+          <option value="0">Không</option>
+          <option value="15">15 phút</option>
+          <option value="30">30 phút</option>
+          <option value="45">45 phút</option>
+          <option value="60">60 phút</option>
+          <option value="90">90 phút</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="set-normal-first" type="checkbox">
+        Lần đầu đọc tốc độ thường, các lần sau đọc chậm
+      </label>
+    </section>
+
+    <section aria-label="Danh sách reels">
+      <h2>Danh sách <span id="count"></span></h2>
+      <p id="empty" class="hint">Chưa có reel nào. Bấm “+ Thêm reels” rồi chọn video hoặc file âm thanh từ Ảnh hoặc Tệp.</p>
+      <ol id="list" class="list"></ol>
+    </section>
+
+    <p class="note">Video và âm thanh chỉ lưu trên máy này, không gửi đi đâu. Xoá app khỏi Màn hình chính sẽ xoá cả danh sách.</p>
+  </main>
+
+  <audio id="player" preload="auto" playsinline></audio>
+  <script src="app.js"></script>
+</body>
+</html>
