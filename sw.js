@@ -1,6 +1,6 @@
 // Cache-first app shell so the installed app opens without a network connection.
 // Bump CACHE when any shell file changes so phones pick up the new version.
-const CACHE = "nghe-reels-v1";
+const CACHE = "nghe-reels-v2";
 const SHELL = [
   "./",
   "index.html",

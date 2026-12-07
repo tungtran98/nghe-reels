@@ -340,8 +340,16 @@ function setupMediaSession() {
 
 // ---------- list management ----------
 
-async function addFiles(files) {
-  if (!files.length) return;
+const MEDIA_EXT = /\.(m4a|mp3|aac|wav|caf|aif|aiff|flac|ogg|opus|mp4|m4v|mov|3gp|webm)$/i;
+const isMedia = (file) => /^(audio|video)\//.test(file.type) || MEDIA_EXT.test(file.name);
+
+async function addFiles(picked) {
+  const files = picked.filter(isMedia);
+  const skipped = picked.length - files.length;
+  if (!files.length) {
+    if (skipped) setStatus(`Bỏ qua ${skipped} file không phải âm thanh hoặc video.`);
+    return;
+  }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   let order = items.reduce((m, i) => Math.max(m, i.order), 0);
   let added = 0;
@@ -367,7 +375,7 @@ async function addFiles(files) {
     }
   }
   render();
-  if (added) setStatus(`Đã thêm ${added} reel.`);
+  if (added) setStatus(`Đã thêm ${added} reel.` + (skipped ? ` Bỏ qua ${skipped} file không phải âm thanh hoặc video.` : ""));
 }
 
 async function removeItem(id) {
@@ -538,6 +546,11 @@ async function init() {
   }
   render();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    // Reload once when a new version takes over, so updates show without reopening the app twice.
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && audio.paused) location.reload();
+    });
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 }

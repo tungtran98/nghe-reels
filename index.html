@@ -18,7 +18,8 @@
   <header class="top">
     <h1>Nghe Reels</h1>
     <label class="btn add" for="file-input">+ Thêm reels</label>
-    <input id="file-input" type="file" accept="video/*,audio/*" multiple hidden>
+    <!-- No accept filter: iOS greys out .m4a files in the Files picker for "audio/*"; app.js filters instead. -->
+    <input id="file-input" type="file" multiple hidden>
   </header>
 
   <p id="install-hint" class="hint" hidden>
