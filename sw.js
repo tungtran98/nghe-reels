@@ -1,6 +1,6 @@
 // Cache-first app shell so the installed app opens without a network connection.
 // Bump CACHE when any shell file changes so phones pick up the new version.
-const CACHE = "nghe-reels-v3";
+const CACHE = "nghe-reels-v4";
 const SHELL = [
   "./",
   "index.html",
@@ -16,7 +16,8 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      // cache: "reload" skips the HTTP cache so a new worker never stores an older app.js.
+      .then((cache) => cache.addAll(SHELL.map((url) => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });

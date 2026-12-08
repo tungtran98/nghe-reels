@@ -92,14 +92,37 @@
       </label>
     </section>
 
+    <section class="stats" aria-label="Thống kê">
+      <h2>Thống kê</h2>
+      <div class="tiles">
+        <p class="tile"><span id="st-today" class="tile-num">0</span><span class="tile-label">phút hôm nay</span></p>
+        <p class="tile"><span id="st-streak" class="tile-num">0</span><span class="tile-label">ngày liên tiếp</span></p>
+        <p class="tile"><span id="st-done" class="tile-num">0/0</span><span class="tile-label">reel đã nghe</span></p>
+      </div>
+      <div id="st-week" class="week" role="group" aria-label="Số phút nghe 7 ngày qua"></div>
+      <p id="st-note" class="hint"></p>
+    </section>
+
     <section aria-label="Danh sách reels">
       <h2>Danh sách <span id="count"></span></h2>
       <p id="empty" class="hint">Chưa có reel nào. Bấm “+ Thêm reels” rồi chọn video hoặc file âm thanh từ Ảnh hoặc Tệp.</p>
+      <div id="filters" class="filters" hidden>
+        <input id="search" type="search" placeholder="Tìm reel…" aria-label="Tìm reel theo tên" autocomplete="off">
+        <select id="filter-series" aria-label="Lọc theo loạt bài"></select>
+        <select id="filter-status" aria-label="Lọc theo trạng thái">
+          <option value="">Tất cả trạng thái</option>
+          <option value="new">Chưa nghe</option>
+          <option value="partial">Đang nghe dở</option>
+          <option value="done">Đã nghe</option>
+        </select>
+        <p class="hint filters-hint">Nút ▶ và ⏭ phát theo danh sách đang hiện bên dưới.</p>
+      </div>
+      <p id="no-match" class="hint" hidden>Không có reel nào khớp bộ lọc.</p>
       <ol id="list" class="list"></ol>
     </section>
 
     <p class="note">Video và âm thanh chỉ lưu trên máy này, không gửi đi đâu. Xoá app khỏi Màn hình chính sẽ xoá cả danh sách.</p>
-    <p class="note">Phiên bản 3</p>
+    <p class="note">Phiên bản 4</p>
   </main>
 
   <audio id="player" preload="auto" playsinline></audio>

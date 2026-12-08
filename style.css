@@ -6,6 +6,7 @@
   --text: #f1f5f9;
   --muted: #94a3b8;
   --accent: #f97316;
+  --good: #4ade80;
 }
 
 * { box-sizing: border-box; }
@@ -123,6 +124,7 @@ h2 { font-size: 18px; margin: 24px 0 8px; }
 }
 
 .item.active { border-color: var(--accent); }
+.item.done .item-name { color: var(--muted); }
 
 .item-main {
   min-height: 44px;
@@ -139,7 +141,8 @@ h2 { font-size: 18px; margin: 24px 0 8px; }
 
 .item-actions { display: flex; gap: 4px; }
 
-.item-actions button {
+.item-actions button,
+.item-more button {
   width: 44px;
   height: 44px;
   border: 0;
@@ -148,3 +151,90 @@ h2 { font-size: 18px; margin: 24px 0 8px; }
   color: var(--text);
   font-size: 17px;
 }
+
+.item-actions button.on { background: var(--good); color: #052e16; font-weight: 700; }
+
+.item-more {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filters input,
+.filters select {
+  min-height: 48px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 17px;
+  min-width: 0;
+}
+
+.filters input { grid-column: 1 / -1; }
+.filters-hint { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.tile-num { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.tile-label { color: var(--muted); font-size: 13px; }
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+  padding: 12px 8px 8px;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.day-track {
+  display: flex;
+  align-items: flex-end;
+  height: 80px;
+  border-bottom: 1px solid var(--line);
+}
+
+.day-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+
+.day.selected .day-label { color: var(--text); font-weight: 700; }
+.day.selected .day-track { border-bottom-color: var(--text); }
